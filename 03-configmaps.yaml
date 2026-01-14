@@ -1,0 +1,54 @@
+---
+# ConfigMap para URLs internas dos serviços
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: service-urls
+  namespace: togglemaster
+data:
+  AUTH_SERVICE_URL: "http://auth-service:8001"
+  FLAG_SERVICE_URL: "http://flag-service:8002"
+  TARGETING_SERVICE_URL: "http://targeting-service:8003"
+  EVALUATION_SERVICE_URL: "http://evaluation-service:8004"
+  ANALYTICS_SERVICE_URL: "http://analytics-service:8005"
+  REDIS_URL: "redis://redis:6379"
+
+---
+# ConfigMap para AWS
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aws-config
+  namespace: togglemaster
+data:
+  AWS_REGION: "eastus"  # Mudar para sua região Azure
+  AWS_DYNAMODB_TABLE: "ToggleMasterAnalytics"
+  AWS_SQS_URL: "https://sqs.eastus.amazonaws.com/123456789012/togglemaster-events"  # Substituir
+
+---
+# ConfigMap para Logging e Monitoramento
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logging-config
+  namespace: togglemaster
+data:
+  LOG_LEVEL: "INFO"
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+---
+# ConfigMap para Limits
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resource-limits
+  namespace: togglemaster
+data:
+  CPU_REQUEST: "100m"
+  CPU_LIMIT: "500m"
+  MEMORY_REQUEST: "128Mi"
+  MEMORY_LIMIT: "512Mi"
+  EVALUATION_CPU_LIMIT: "1000m"
+  EVALUATION_MEMORY_LIMIT: "1Gi"
+  ANALYTICS_MEMORY_LIMIT: "768Mi"

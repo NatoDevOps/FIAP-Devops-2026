@@ -1,0 +1,46 @@
+---
+# Namespace para o ToggleMaster
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: togglemaster
+  labels:
+    app: togglemaster
+    environment: production
+
+---
+# Service Account para os microsserviços
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: togglemaster-sa
+  namespace: togglemaster
+
+---
+# ClusterRole para permitir leitura de ConfigMaps e Secrets
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: togglemaster-reader
+rules:
+- apiGroups: [""]
+  resources: ["configmaps", "secrets"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+
+---
+# ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: togglemaster-reader-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: togglemaster-reader
+subjects:
+- kind: ServiceAccount
+  name: togglemaster-sa
+  namespace: togglemaster
